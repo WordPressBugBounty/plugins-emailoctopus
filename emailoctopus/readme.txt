@@ -3,7 +3,7 @@
 Contributors: EmailOctopus
 Tags: email marketing, collect emails, emailoctopus, emailoctopus form, emailoctopus plugin, email, email octopus, email form, marketing, newsletter, signup form, subscribers, subscription, widget, email plugin, list builder, amazon ses
 Requires at least: 6.3
-Tested up to: 7.0
+Tested up to: 7.1
 Stable tag: 3.1.10
 Requires PHP: 7.4
 License: GPLv2 or later
