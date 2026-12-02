@@ -94,9 +94,18 @@ endif;
                         <div class="emailoctopus-forms-none" style="display: none;">
                             <p>
                                 <?php
-                                    echo __(
-                                        'You don\'t have any forms yet. <a href="https://emailoctopus.com/forms/embedded/list" target="_blank" rel="nofollow">Create one</a>.',
-                                        'emailoctopus'
+                                    echo wp_kses(
+                                        __(
+                                            'You don\'t have any forms yet. <a href="https://emailoctopus.com/forms/embedded/list" target="_blank" rel="nofollow">Create one</a>.',
+                                            'emailoctopus'
+                                        ),
+                                        array(
+                                            'a' => array(
+                                                'href'   => array(),
+                                                'target' => array(),
+                                                'rel'    => array(),
+                                            ),
+                                        )
                                     );
                                 ?>
                             </p>

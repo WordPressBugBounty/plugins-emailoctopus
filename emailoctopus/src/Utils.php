@@ -52,6 +52,15 @@ class Utils
         return '********-****-****-****-********' . substr($api_key, -4);
     }
 
+    /**
+     * Confirms a form ID is shaped like one (letters, digits and hyphens),
+     * so it's safe to use in a shortcode attribute or an API URL.
+     */
+    public static function is_valid_form_id(string $form_id): bool
+    {
+        return 1 === preg_match('/\A[A-Za-z0-9-]+\z/', $form_id);
+    }
+
     public static function get_forms(): ?array
     {
         $api_key = get_option('emailoctopus_api_key', false);
@@ -189,7 +198,7 @@ class Utils
         }, ARRAY_FILTER_USE_KEY);
 
         /*
-         * Allows filtering what post types EmailOctopus forms can be display at top or bottom of. Defaults to all public post types.
+         * Filters the post types available in the form’s automatic display settings.
          *
          * @param string[]|WP_Post_Type[] $post_types
          */

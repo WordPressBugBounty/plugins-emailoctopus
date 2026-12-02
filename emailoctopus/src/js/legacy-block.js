@@ -4,7 +4,7 @@
     window.wp.blocks.registerBlockType(
         'emailoctopus/form',
         {
-            icon: element.createElement( 'img', { src: window.emailoctopus_block.svg, class: 'emailoctopus-block-icon' } ),
+            icon: element.createElement( 'img', { src: window.emailoctopus_block.svg, className: 'emailoctopus-block-icon' } ),
             edit: function () {
                 var blockProps = blockEditor.useBlockProps();
                 return element.createElement(

@@ -62,7 +62,7 @@
                             var content = $form.find( 'textarea[name="' + message + '"]' ).val();
                             $form.find( '.emailoctopus__error-message' ).html( content ).removeClass( 'emailoctopus-fade-out emailoctopus-fade-in' ).addClass( 'emailoctopus-fade-in' );
                         } else {
-                            $form.find( '.emailoctopus__error-message' ).html( message ).removeClass( 'emailoctopus-fade-out emailoctopus-fade-in' ).addClass( 'emailoctopus-fade-in' );
+                            $form.find( '.emailoctopus__error-message' ).text( message ).removeClass( 'emailoctopus-fade-out emailoctopus-fade-in' ).addClass( 'emailoctopus-fade-in' );
                         }
 
                         $button.html( button_text ).prop( 'disabled', false );

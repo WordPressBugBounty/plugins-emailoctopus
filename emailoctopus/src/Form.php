@@ -83,8 +83,19 @@ class Form
             return;
         }
 
+        // The ID becomes part of the API URL's path, so reject anything that
+        // isn't shaped like an ID before making the request.
+        if (!Utils::is_valid_form_id($this->form_id)) {
+            $this->errors[] = (object) [
+                'code' => 'INVALID_FORM_ID',
+                'message' => __('Invalid form ID.', 'emailoctopus'),
+            ];
+
+            return;
+        }
+
         $data = Utils::get_api_data(
-            'https://emailoctopus.com/api/1.6/forms/' . $this->form_id,
+            'https://emailoctopus.com/api/1.6/forms/' . rawurlencode($this->form_id),
             ['api_key' => get_option('emailoctopus_api_key', false)],
             MINUTE_IN_SECONDS,
             is_admin()

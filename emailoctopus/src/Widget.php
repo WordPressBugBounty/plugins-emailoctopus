@@ -59,7 +59,7 @@ class Widget extends WP_Widget
     public function form($instance)
     {
         echo '<p class="no-options-widget">';
-        echo __('Widgets have been deprecated in the EmailOctopus plugin. Please delete this widget and add forms to widget areas via shortcodes.', 'emailoctopus');
+        esc_html_e('Widgets have been deprecated in the EmailOctopus plugin. Please delete this widget and add forms to widget areas via shortcodes.', 'emailoctopus');
         echo '</p>';
 
         return 'noform';

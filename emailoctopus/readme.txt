@@ -3,8 +3,8 @@
 Contributors: EmailOctopus
 Tags: email marketing, collect emails, emailoctopus, emailoctopus form, emailoctopus plugin, email, email octopus, email form, marketing, newsletter, signup form, subscribers, subscription, widget, email plugin, list builder, amazon ses
 Requires at least: 6.3
-Tested up to: 7.1
-Stable tag: 3.1.10
+Tested up to: 7.2
+Stable tag: 3.1.11
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -13,7 +13,7 @@ Official plugin. Allows you to add EmailOctopus subscriber forms to your WordPre
 
 == Description ==
 
-[EmailOctopus](https://emailoctopus.com) makes email marketing easy;
+[EmailOctopus](https://emailoctopus.com) makes email marketing easy.
 
 Use this official plugin to display EmailOctopus subscription forms on your WordPress site.
 
@@ -46,6 +46,9 @@ You can email us at contact@emailoctopus.com.
 3. Add forms using a Gutenberg block.
 
 == Changelog ==
+
+= 3.1.11 =
+* Bug fixes and improvements.
 
 = 3.1.10 =
 * Support for WordPress 7.0.
@@ -181,6 +184,9 @@ You can email us at contact@emailoctopus.com.
 * First release.
 
 == Upgrade Notice ==
+
+= 3.1.11 =
+Bug fixes and improvements.
 
 = 3.1.10 =
 Support for WordPress 7.0.

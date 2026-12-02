@@ -99,12 +99,13 @@ class Admin
             'formsUntitled' => _x('Untitled', 'Fallback title for forms with no title', 'emailoctopus'),
             'formsViewOnEo' => __('View on EmailOctopus', 'emailoctopus'),
             'formsSettings' => __('Display settings', 'emailoctopus'),
-            'formsError' => __(
+            'formsError' => wp_kses(
                 sprintf(
-                    'Could not load forms. Check your <a href="%s">API key</a> is valid and your internet connection is working.',
-                    admin_url('admin.php?page=emailoctopus-settings')
+                    // translators: %s: URL of the plugin's settings page.
+                    __('Could not load forms. Check your <a href="%s">API key</a> is valid and your internet connection is working.', 'emailoctopus'),
+                    esc_url(admin_url('admin.php?page=emailoctopus-settings'))
                 ),
-                'emailoctopus'
+                ['a' => ['href' => []]]
             ),
             'formsCopyShortcode' => __('Copy Shortcode', 'emailoctopus'),
             'formsCopyShortcodeSuccess' => __('Shortcode copied to clipboard!', 'emailoctopus'),

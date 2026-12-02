@@ -3,9 +3,13 @@
  */
 (function ( $, l10n, navigator ) {
     function escapeHtml(possibleHtml) {
-        // Uses the browser's built-in ability to escape HTML by
-        // putting the text inside an <option> element.
-        return new window.Option(possibleHtml === null || typeof possibleHtml === 'undefined' ? '' : possibleHtml).innerHTML;
+        var str = possibleHtml === null || typeof possibleHtml === 'undefined' ? '' : String(possibleHtml);
+        return str
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
     }
 
     function encodeUrlPathSegment(possibleSegment) {

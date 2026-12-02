@@ -190,7 +190,7 @@ class Deprecated
         } ?>
 
         <div
-            class="<?php echo esc_attr(implode(' ', $main_class_names)); ?>" <?php echo $settings['appearance'] === 'custom' ? sprintf('style="%s"', implode(' ', $settings['main_class_styles'])) : ''; ?>>
+            class="<?php echo esc_attr(implode(' ', $main_class_names)); ?>" <?php echo $settings['appearance'] === 'custom' ? sprintf('style="%s"', esc_attr(implode(' ', $settings['main_class_styles']))) : ''; ?>>
 
             <form method="post" action="https://emailoctopus.com/lists/<?php echo esc_attr($settings['list_id']); ?>/members/external-add"
                   class="emailoctopus-form">
@@ -263,7 +263,7 @@ class Deprecated
 
                     <div class="emailoctopus-form-row-subscribe">
                         <?php if ($settings['redirect']) : ?>
-                            <?php printf('<input type="hidden" name="successRedirectUrl" class="emailoctopus-success-redirect-url" value="%s" />', esc_attr($settings['redirect_url'])); ?>
+                            <?php printf('<input type="hidden" name="successRedirectUrl" class="emailoctopus-success-redirect-url" value="%s" />', esc_url($settings['redirect_url'])); ?>
                         <?php endif; ?>
                         <button type="submit" tabindex="<?php echo absint($tabindex); ?>"
                                 style="<?php echo $settings['appearance'] === 'custom' ? sprintf('background: %s; color: %s;', esc_attr($settings['button_color']), esc_attr($settings['button_text_color'])) : ''; ?>"><?php echo esc_html($settings['message_submit']); ?></button>
@@ -272,7 +272,15 @@ class Deprecated
                     <?php if (isset($settings['show_branding']) && $settings['show_branding']) : ?>
                         <div class="emailoctopus-referral">
                             <?php // translators: %s: EmailOctopus home page URL.?>
-                            <?php echo sprintf(__('Powered by <a href="%s" target="_blank" rel="noopener">EmailOctopus</a>', 'emailoctopus'), 'https://emailoctopus.com?utm_source=form&utm_medium=wordpress_plugin'); ?>
+                            <?php
+                                echo wp_kses(
+                                    sprintf(
+                                        __('Powered by <a href="%s" target="_blank" rel="noopener">EmailOctopus</a>', 'emailoctopus'),
+                                        'https://emailoctopus.com?utm_source=form&utm_medium=wordpress_plugin'
+                                    ),
+                                    ['a' => ['href' => [], 'target' => [], 'rel' => []]]
+                                );
+                        ?>
                         </div>
                     <?php endif; ?>
 

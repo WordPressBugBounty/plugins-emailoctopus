@@ -8,10 +8,11 @@
     }
 
     function addNotice( type, message ) {
-        $( '.emailoctopus-api-key.wrap' )
-            .after(
-                '<div class="emailoctopus-notice notice notice-' + type + '"><p>' + message + '</p></div>'
-            )
+        var validTypes = { success: true, error: true, warning: true, info: true };
+        type = validTypes[ type ] ? type : 'error';
+        var $notice = $( '<div>' ).addClass( 'emailoctopus-notice notice notice-' + type );
+        $notice.append( $( '<p>' ).html( message ) );
+        $( '.emailoctopus-api-key.wrap' ).after( $notice );
     }
 
     // Hide notices when user enters text.

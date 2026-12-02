@@ -207,19 +207,11 @@ class Gutenberg
             $form_id = (string) $attributes['form_id'];
         }
 
-        if ('' !== $form_id && !$this->is_valid_form_id($form_id)) {
+        if ('' !== $form_id && !Utils::is_valid_form_id($form_id)) {
             return '';
         }
 
         return do_shortcode('[emailoctopus form_id="' . esc_attr($form_id) . '"]');
-    }
-
-    /**
-     * Confirms a form ID is safe for use in a shortcode attribute.
-     */
-    private function is_valid_form_id(string $form_id): bool
-    {
-        return 1 === preg_match('/^[A-Za-z0-9-]+$/', $form_id);
     }
 
     /**
